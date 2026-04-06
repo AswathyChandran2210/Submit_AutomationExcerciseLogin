@@ -1,0 +1,12 @@
+
+=== Starting Conditional Auth Flow Test ===
+Navigated to: https://automationexercise.com/
+Clicked on 'Signup / Login' link
+
+>>> Attempting initial login as nivya@test.gmail.com...
+Attempted login with email: nivya@test.gmail.com
+Successfully verified login for user: Nivya
+---> Login successful immediately!
+
+Action completed. Waiting 3 seconds...
+=== Conditional Auth Flow Test Ended ===

@@ -12,7 +12,7 @@ if project_root not in sys.path:
 
 from pages.registration_page import RegistrationPage
 from pages.login_page import LoginPage
-from utils.config import BASE_URL
+from utils.config import BASE_URL, NEW_USER_DATA
 
 def test_registration_existing_email():
     """Negative Test Case: Registration with an existing email."""
@@ -33,7 +33,7 @@ def test_registration_existing_email():
             reg_page.click_signup_login()
             
             # 4 & 5. Enter Name & Existing Email, then click Signup
-            reg_page.submit_initial_signup("David", "davidwilliam@gmail.com")
+            reg_page.submit_initial_signup(NEW_USER_DATA["name"], NEW_USER_DATA["email"])
             
             # 6. Verify error message
             is_error_displayed = reg_page.verify_existing_email_error()
@@ -75,9 +75,9 @@ def test_registration_new_user_and_login():
         
         # 1. Generate unique email using timestamp (avoids duplications in re-runs)
         timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
-        unique_email = f"davidwilliam_{timestamp}@gmail.com"
-        password = "dw@tt34"
-        name = "David"
+        unique_email = f"sophia_{timestamp}@test.gmail.com"
+        password = NEW_USER_DATA["password"]
+        name = NEW_USER_DATA["name"]
         
         try:
             # Navigate to URL and initiate signup
@@ -86,30 +86,7 @@ def test_registration_new_user_and_login():
             
             # 2. Fill registration form with previously generated unique email
             print(f"Registering with dynamically generated email: {unique_email}")
-            reg_page.submit_initial_signup(name, unique_email)
-            
-            # 3. Fill account information (Password and DOB)
-            reg_page.fill_account_information(password=password, day="10", month="March", year="1991")
-            
-            # 4. Fill detailed address information
-            address_info = {
-                "first_name": "David",
-                "last_name": "William",
-                "company": "SKinfotech",
-                "address": "skinfotech, USA",
-                "address2": "washington",
-                "country": "United States",
-                "state": "Washington",
-                "city": "DC",
-                "zipcode": "4556",
-                "mobile_number": "7878878789"
-            }
-            reg_page.fill_address_information(address_info)
-            
-            # 5 & 6. Verify "Account Created!" success message
-            is_created = reg_page.verify_account_created()
-            assert is_created == True, "Account Creation Verification Failed! The success message wasn't visible."
-            print("Successfully verified Account Created message.")
+            reg_page.register_user(NEW_USER_DATA, dynamic_email=unique_email)
             
             # 8. Capture registration success screenshot
             screenshots_dir = os.path.join(project_root, "screenshots")
@@ -135,10 +112,10 @@ def test_registration_new_user_and_login():
             
             # 3 & 4. Enter the newly created generic credentials and submit
             print(f"Attempting login with newly created email: {unique_email}")
-            login_page.enter_credentials_and_submit(unique_email, password)
+            login_page.login(unique_email, password)
             
-            # 5. Verify "Logged in as David"
-            is_logged_in = login_page.verify_login_success(name)
+            # 5. Verify "Logged in as Sophia"
+            is_logged_in = login_page.is_login_success(name)
             assert is_logged_in == True, "Login validation for the new user failed."
             print(f"Successfully verified login for new user: {name}")
             

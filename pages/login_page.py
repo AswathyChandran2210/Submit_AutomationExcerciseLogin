@@ -1,4 +1,5 @@
 from playwright.sync_api import Page, expect
+import allure
 
 class LoginPage:
     def __init__(self, page: Page):
@@ -12,6 +13,7 @@ class LoginPage:
         self.logout_link = page.locator("a[href='/logout']")
         self.login_error_msg = page.locator("text=Your email or password is incorrect!")
         
+    @allure.step("Navigate to URL: {url}")
     def navigate(self, url: str):
         """Navigate to a specified URL."""
         try:
@@ -21,6 +23,7 @@ class LoginPage:
             print(f"Error navigating: {e}")
             raise
 
+    @allure.step("Click 'Signup / Login' link from header")
     def click_login_link(self):
         """Clicks the generic login link in the header."""
         try:
@@ -31,6 +34,7 @@ class LoginPage:
             print(f"Error clicking 'Signup / Login': {e}")
             raise
 
+    @allure.step("Fill login credentials and submit (Email: {email})")
     def login(self, email: str, password: str):
         """Fills in the login credentials and submits."""
         try:
@@ -43,6 +47,7 @@ class LoginPage:
             print(f"Error during login form submission: {e}")
             raise
 
+    @allure.step("Verify successful login for user: {expected_name}")
     def is_login_success(self, expected_name: str) -> bool:
         """Verifies if login was successful by checking the 'Logged in as' text."""
         try:
@@ -54,6 +59,7 @@ class LoginPage:
         except:
             return False
 
+    @allure.step("Verify login failed via error message")
     def is_login_failed(self) -> bool:
         """Verifies if login failed by checking for the incorrect credentials message."""
         try:
@@ -64,6 +70,7 @@ class LoginPage:
         except:
             return False
             
+    @allure.step("Log out the user")
     def logout(self):
         """Clicks the logout link if it is visible to end session."""
         try:
